@@ -1,0 +1,1925 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fill in the Blanks Company — Subtitling & Audiovisual Localization Studio</title>
+  <meta name="description" content="Fill in the Blanks Company is a specialized subtitling, captioning, and audiovisual localization studio. Frame-accurate subtitling, cultural adaptation, and SDH for film, OTT, brands, and creators." />
+
+  <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0C0C0E',
+            charcoal: '#151519',
+            'charcoal-light': '#1D1D23',
+            filmstock: '#F4F1EA',
+            'filmstock-dark': '#EAE5DA',
+            ink: '#121215',
+            amber: '#F5C518',
+            'amber-dim': '#D9AC0E',
+            'border-dark': '#26262C',
+            'border-light': '#D8D3C8',
+            muted: '#9A9AA6',
+            'muted-light': '#5A5A63'
+          },
+          fontFamily: {
+            serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base Reset & Selection */
+    ::selection {
+      background-color: #F5C518;
+      color: #0C0C0E;
+    }
+
+    body {
+      background-color: #0C0C0E;
+      color: #F4F1EA;
+      font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Subtle Film Grain Texture Overlay (Pure SVG Data URI, low opacity) */
+    .film-grain {
+      pointer-events: none;
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    /* Hero Animated Blank Word Transition */
+    .blank-word {
+      display: inline-block;
+      transition: opacity 0.35s ease, transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .blank-word.exit {
+      opacity: 0;
+      transform: translateY(-10px);
+    }
+    .blank-word.enter {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+
+    /* Cinema Player Ambient Anamorphic Lighting */
+    @keyframes anamorphicDrift {
+      0%, 100% {
+        transform: translate(-10%, -5%) scale(1);
+        opacity: 0.45;
+      }
+      50% {
+        transform: translate(12%, 6%) scale(1.12);
+        opacity: 0.7;
+      }
+    }
+    @keyframes lensFlarePulse {
+      0%, 100% {
+        opacity: 0.18;
+        transform: scaleX(0.92);
+      }
+      50% {
+        opacity: 0.35;
+        transform: scaleX(1.06);
+      }
+    }
+    .cinema-ambient-1 {
+      animation: anamorphicDrift 14s ease-in-out infinite;
+    }
+    .cinema-ambient-2 {
+      animation: anamorphicDrift 18s ease-in-out infinite reverse;
+    }
+    .anamorphic-flare {
+      animation: lensFlarePulse 9s ease-in-out infinite;
+    }
+
+    /* Subtitle Cue Fade */
+    .subtitle-cue {
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+    .subtitle-cue.is-switching {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    /* Classic Cinema Subtitle Text Shadow */
+    .cinema-sub-shadow {
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95), 0 1px 3px rgba(0, 0, 0, 0.98);
+    }
+
+    /* Accordion Smooth Height */
+    .accordion-content {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .accordion-item[data-open="true"] .accordion-content {
+      grid-template-rows: 1fr;
+    }
+    .accordion-inner {
+      overflow: hidden;
+    }
+
+    /* Form Focus Glow */
+    .field-highlight {
+      box-shadow: 0 0 0 2px #F5C518;
+      border-color: #F5C518 !important;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0C0C0E;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A32;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #F5C518;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-filmstock antialiased selection:bg-amber selection:text-obsidian">
+
+  <!-- Subtle Film Grain Overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- =====================================================================
+       1. STICKY MINIMALIST HEADER
+       ===================================================================== -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-40 transition-all duration-300 bg-obsidian/80 backdrop-blur-md border-b border-border-dark/80">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Wordmark -->
+      <a href="#top" class="group flex items-center gap-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber rounded-md py-1" aria-label="Fill in the Blanks Company Home">
+        <span class="font-mono text-xs sm:text-sm tracking-[0.18em] uppercase font-medium text-filmstock flex items-center">
+          FILL IN THE
+          <span class="relative inline-flex items-center ml-2 px-1.5 py-0.5 text-amber font-semibold">
+            <span class="tracking-widest">BLANKS</span>
+            <span class="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-amber transition-transform duration-300 origin-left group-hover:scale-x-110"></span>
+          </span>
+        </span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8" aria-label="Primary Navigation">
+        <a href="#about" class="text-sm text-muted hover:text-filmstock transition-colors duration-200 focus:outline-none focus-visible:text-amber">About</a>
+        <a href="#services" class="text-sm text-muted hover:text-filmstock transition-colors duration-200 focus:outline-none focus-visible:text-amber">Services</a>
+        <a href="#craft" class="text-sm text-muted hover:text-filmstock transition-colors duration-200 focus:outline-none focus-visible:text-amber">The Craft</a>
+        <a href="#process" class="text-sm text-muted hover:text-filmstock transition-colors duration-200 focus:outline-none focus-visible:text-amber">Process</a>
+        <a href="#contact" class="text-sm text-muted hover:text-filmstock transition-colors duration-200 focus:outline-none focus-visible:text-amber">Contact</a>
+      </nav>
+
+      <!-- Desktop CTA & Mobile Menu Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contact" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber text-obsidian text-sm font-semibold tracking-tight hover:bg-amber-dim transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-filmstock">
+          <span>Start a Project</span>
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+          </svg>
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2.5 rounded-lg border border-border-dark text-filmstock hover:border-amber hover:text-amber transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-amber" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg id="menu-icon-open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Responsive Drawer -->
+    <div id="mobile-drawer" class="md:hidden hidden bg-charcoal border-b border-border-dark px-6 pt-4 pb-8">
+      <nav class="flex flex-col space-y-1" aria-label="Mobile Navigation">
+        <a href="#about" class="mobile-nav-link py-3 text-lg font-serif tracking-wide text-filmstock hover:text-amber border-b border-border-dark/60 transition-colors">About</a>
+        <a href="#services" class="mobile-nav-link py-3 text-lg font-serif tracking-wide text-filmstock hover:text-amber border-b border-border-dark/60 transition-colors">Services</a>
+        <a href="#craft" class="mobile-nav-link py-3 text-lg font-serif tracking-wide text-filmstock hover:text-amber border-b border-border-dark/60 transition-colors">The Craft</a>
+        <a href="#process" class="mobile-nav-link py-3 text-lg font-serif tracking-wide text-filmstock hover:text-amber border-b border-border-dark/60 transition-colors">Process</a>
+        <a href="#contact" class="mobile-nav-link py-3 text-lg font-serif tracking-wide text-filmstock hover:text-amber transition-colors">Contact</a>
+      </nav>
+      <div class="mt-6 flex flex-col gap-3">
+        <a href="#contact" class="mobile-nav-link w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-amber text-obsidian text-sm font-semibold">
+          Start a Project
+        </a>
+        <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-border-dark text-sm text-muted hover:text-filmstock hover:border-filmstock transition-colors">
+          @fillintheblankscompany
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+
+    <!-- ===================================================================
+         2. STRIKING CINEMATIC HERO SECTION (DARK)
+         =================================================================== -->
+    <section class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 bg-obsidian overflow-hidden">
+      <!-- Subtle architectural vertical grid lines -->
+      <div class="pointer-events-none absolute inset-0 max-w-7xl mx-auto px-5 sm:px-8 flex justify-between opacity-20" aria-hidden="true">
+        <div class="w-px h-full bg-border-dark"></div>
+        <div class="w-px h-full bg-border-dark hidden md:block"></div>
+        <div class="w-px h-full bg-border-dark"></div>
+      </div>
+
+      <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Eyebrow -->
+        <div class="flex flex-wrap items-center gap-3 mb-8">
+          <span class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-charcoal border border-border-dark font-mono text-[11px] sm:text-xs tracking-[0.14em] uppercase text-muted">
+            <span class="relative flex h-2 w-2">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2 w-2 bg-amber"></span>
+            </span>
+            SUBTITLING &amp; AUDIOVISUAL LOCALIZATION &bull; 24 FPS
+          </span>
+        </div>
+
+        <!-- Editorial Headline -->
+        <div class="max-w-5xl">
+          <h1 class="font-serif text-5xl sm:text-7xl lg:text-[5.5rem] leading-[1.03] tracking-tight text-filmstock">
+            Every frame speaks.<br />
+            We fill in the
+            <span class="relative inline-block italic text-amber pr-1">
+              <span id="hero-blank-word" class="blank-word">blanks.</span>
+              <span class="absolute left-0 right-1 bottom-1 sm:bottom-2 h-[2px] sm:h-[3px] bg-amber/70 rounded-full"></span>
+            </span>
+          </h1>
+
+          <!-- Subheadline -->
+          <p class="mt-7 max-w-2xl text-base sm:text-lg lg:text-xl text-muted leading-relaxed font-light">
+            Frame-accurate subtitling, cultural localization, and accessible captioning for film, OTT, brands, and creators—crafted with human nuance so every story lands as intended.
+          </p>
+
+          <!-- CTAs -->
+          <div class="mt-9 flex flex-wrap items-center gap-4">
+            <a href="#contact" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full bg-amber text-obsidian font-semibold text-sm sm:text-base hover:bg-amber-dim transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-filmstock">
+              <span>Request a Quote</span>
+              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </a>
+            <a href="#craft" class="inline-flex items-center gap-2.5 px-7 py-3.5 rounded-full border border-border-dark bg-charcoal/70 text-filmstock font-medium text-sm sm:text-base hover:border-amber/70 hover:text-amber transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+              <span>Explore the Craft</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE WIDESCREEN LETTERBOX SUBTITLE PLAYER (2.39:1 Feel) -->
+        <div class="mt-14 sm:mt-16">
+          <div class="rounded-2xl border border-border-dark bg-charcoal p-2 sm:p-3 shadow-2xl">
+            <!-- Top Studio Control Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-3 py-2.5 border-b border-border-dark/80 mb-2">
+              <div class="flex items-center gap-3">
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs text-filmstock bg-obsidian px-2.5 py-1 rounded-md border border-border-dark">
+                  <span class="w-1.5 h-1.5 rounded-full bg-amber"></span>
+                  <span id="smpte-timecode" aria-live="off">00:00:00:00</span>
+                </span>
+                <span class="hidden sm:inline-block font-mono text-[11px] text-muted uppercase tracking-wider">2.39:1 SCOPE &bull; 24.000 FPS</span>
+              </div>
+
+              <!-- Interactive Subtitle Mode Toggles -->
+              <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Subtitle Track Modes">
+                <button type="button" role="tab" aria-selected="true" data-player-mode="cinema" class="player-mode-btn px-3 py-1.5 rounded-lg font-mono text-[11px] uppercase tracking-wider transition-all bg-amber text-obsidian font-semibold">
+                  Cinema Subtitles
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-player-mode="adaptation" class="player-mode-btn px-3 py-1.5 rounded-lg font-mono text-[11px] uppercase tracking-wider transition-all bg-obsidian text-muted border border-border-dark hover:text-filmstock">
+                  Cultural Adaptation
+                </button>
+                <button type="button" role="tab" aria-selected="false" data-player-mode="sdh" class="player-mode-btn px-3 py-1.5 rounded-lg font-mono text-[11px] uppercase tracking-wider transition-all bg-obsidian text-muted border border-border-dark hover:text-filmstock">
+                  SDH / Captions
+                </button>
+              </div>
+            </div>
+
+            <!-- Widescreen Cinema Viewport -->
+            <div class="relative w-full aspect-[16/10] sm:aspect-[21/9] rounded-xl overflow-hidden bg-[#070709] border border-border-dark/60 flex flex-col justify-between select-none">
+              <!-- Ambient Cinema Lighting & Abstract Film Composition -->
+              <div class="absolute inset-0 pointer-events-none overflow-hidden" aria-hidden="true">
+                <!-- Warm projector glow -->
+                <div class="cinema-ambient-1 absolute -top-1/4 -left-1/4 w-[65%] h-[120%] rounded-full bg-gradient-to-tr from-amber/15 via-amber/5 to-transparent blur-3xl"></div>
+                <!-- Cool night shadow tone -->
+                <div class="cinema-ambient-2 absolute -bottom-1/3 -right-1/4 w-[60%] h-[110%] rounded-full bg-gradient-to-tl from-stone-400/10 via-stone-600/5 to-transparent blur-3xl"></div>
+                <!-- Subtle horizontal anamorphic lens streak -->
+                <div class="anamorphic-flare absolute top-[44%] inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-amber/40 to-transparent"></div>
+                <!-- Subtle cinema vignette -->
+                <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_35%,rgba(5,5,7,0.88)_100%)]"></div>
+              </div>
+
+              <!-- Cinema Safe-Area Framing Corners -->
+              <div class="relative z-10 flex items-start justify-between p-4 sm:p-6 pointer-events-none">
+                <div class="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-muted/80 tracking-widest uppercase">
+                  <span class="w-3 h-3 border-t border-l border-amber/60 inline-block"></span>
+                  <span id="player-scene-label">REEL 01 // DIALOGUE TRACK</span>
+                </div>
+                <div class="flex items-center gap-2 font-mono text-[10px] sm:text-[11px] text-muted/80 tracking-widest uppercase">
+                  <span id="player-cps-badge">14.2 CPS &bull; BALANCED</span>
+                  <span class="w-3 h-3 border-t border-r border-amber/60 inline-block"></span>
+                </div>
+              </div>
+
+              <!-- Center Subtle Film Beat / Waveform Indicator -->
+              <div class="relative z-10 flex flex-col items-center justify-center px-4 text-center pointer-events-none">
+                <div class="flex items-center gap-1.5 opacity-45 mb-2" aria-hidden="true">
+                  <span class="w-1 h-2 bg-amber rounded-full"></span>
+                  <span class="w-1 h-5 bg-filmstock rounded-full"></span>
+                  <span class="w-1 h-3 bg-amber rounded-full"></span>
+                  <span class="w-1 h-7 bg-filmstock rounded-full"></span>
+                  <span class="w-1 h-4 bg-amber rounded-full"></span>
+                  <span class="w-1 h-2 bg-filmstock rounded-full"></span>
+                </div>
+                <p id="player-context-note" class="font-mono text-[10px] sm:text-xs text-muted/70 tracking-wider uppercase">
+                  Shot-synced timing &bull; Natural breath breaks
+                </p>
+              </div>
+
+              <!-- Live Subtitle Track Display (Bottom Third) -->
+              <div class="relative z-10 px-4 sm:px-10 pb-5 sm:pb-8 flex flex-col items-center justify-end min-h-[5.5rem] sm:min-h-[6.5rem]">
+                <div id="subtitle-display" class="subtitle-cue text-center max-w-2xl px-4 py-1.5 rounded-md bg-black/45 backdrop-blur-[2px]">
+                  <p id="subtitle-line-1" class="cinema-sub-shadow text-amber font-sans font-medium text-base sm:text-xl md:text-2xl leading-snug tracking-wide">
+                    Some silences carry more weight
+                  </p>
+                  <p id="subtitle-line-2" class="cinema-sub-shadow text-amber font-sans font-medium text-base sm:text-xl md:text-2xl leading-snug tracking-wide">
+                    than the words we leave behind.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Bottom Timeline Progress Scrubber -->
+              <div class="relative z-10 px-4 sm:px-6 pb-3 flex items-center justify-between gap-4 border-t border-white/5 pt-2.5 bg-black/40">
+                <button id="player-toggle-btn" type="button" class="inline-flex items-center gap-1.5 font-mono text-[11px] text-filmstock hover:text-amber transition-colors focus:outline-none focus-visible:text-amber" aria-label="Pause or play subtitle preview">
+                  <span id="player-play-icon" class="text-amber">&#10074;&#10074;</span>
+                  <span id="player-play-text">PAUSE</span>
+                </button>
+                <div class="flex-1 h-1 bg-white/10 rounded-full overflow-hidden">
+                  <div id="player-progress-bar" class="h-full bg-amber w-0 transition-all duration-150"></div>
+                </div>
+                <span id="player-cue-counter" class="font-mono text-[11px] text-muted">CUE 01 / 03</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         3. BRAND STORY & PHILOSOPHY / ABOUT SECTION (WARM OFF-WHITE)
+         =================================================================== -->
+    <section id="about" class="py-24 sm:py-32 bg-filmstock text-ink border-y border-border-light">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Eyebrow -->
+        <div class="flex items-center gap-3 mb-12 reveal">
+          <span class="font-mono text-xs uppercase tracking-[0.2em] text-muted-light">01 / PHILOSOPHY</span>
+          <span class="h-px w-12 bg-border-light"></span>
+        </div>
+
+        <!-- Asymmetric 2-Column Editorial Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+          <!-- Left: Bold Editorial Statement -->
+          <div class="lg:col-span-6 reveal">
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight text-ink">
+              Subtitles shouldn't feel like homework.<br />
+              <span class="italic">They should feel like cinema.</span>
+            </h2>
+
+            <div class="mt-10 p-6 rounded-2xl bg-filmstock-dark/70 border border-border-light">
+              <div class="flex items-center justify-between font-mono text-xs text-muted-light mb-3">
+                <span>THE STUDIO ETHOS</span>
+                <span>FRAME-BY-FRAME</span>
+              </div>
+              <p class="font-serif italic text-2xl text-ink leading-snug">
+                &ldquo;When a subtitle is timed to perfection, the viewer forgets they are reading—and simply feels the scene.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          <!-- Right: Brand Story & Craft Pillars -->
+          <div class="lg:col-span-6 space-y-6 text-base sm:text-lg text-ink/80 leading-relaxed reveal reveal-delay-1">
+            <p class="text-xl text-ink font-medium leading-relaxed">
+              Fill in the Blanks Company exists for the space between sound and understanding—between what is spoken on screen and what is felt across cultures.
+            </p>
+            <p>
+              Automated transcripts and literal word-for-word translations flatten storytelling. They miss the dry sarcasm in a pause, cut across camera angles, or flood the screen faster than the human eye can comfortably read.
+            </p>
+            <p>
+              We treat subtitling as an editorial craft. Every line is shaped by human linguists and timing specialists who study the rhythm of dialogue, respect every shot change, preserve regional idioms, and ensure deaf and hard-of-hearing audiences experience the full emotional texture of sound.
+            </p>
+
+            <!-- 4 Crisp Stand-For Badges -->
+            <div class="pt-6 grid grid-cols-1 sm:grid-cols-2 gap-4 border-t border-border-light">
+              <div class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-ink shrink-0"></span>
+                <div>
+                  <h3 class="font-semibold text-sm text-ink uppercase tracking-wider">Human Linguistic Craft</h3>
+                  <p class="text-sm text-muted-light mt-1">Nuance, tone, and cultural subtext over raw machine output.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-ink shrink-0"></span>
+                <div>
+                  <h3 class="font-semibold text-sm text-ink uppercase tracking-wider">Pauses &amp; Breath</h3>
+                  <p class="text-sm text-muted-light mt-1">Honoring comedic beats, silence, and dramatic cadence.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-ink shrink-0"></span>
+                <div>
+                  <h3 class="font-semibold text-sm text-ink uppercase tracking-wider">Shot-Change Precision</h3>
+                  <p class="text-sm text-muted-light mt-1">In/out cues aligned to visual cuts so eyes never double-read.</p>
+                </div>
+              </div>
+              <div class="flex items-start gap-3">
+                <span class="mt-1.5 w-2 h-2 rounded-full bg-ink shrink-0"></span>
+                <div>
+                  <h3 class="font-semibold text-sm text-ink uppercase tracking-wider">Effortless Reading Flow</h3>
+                  <p class="text-sm text-muted-light mt-1">Balanced line breaks and comfortable reading speed (CPS).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         4. SERVICES / OFFERINGS SECTION (DARK)
+         =================================================================== -->
+    <section id="services" class="py-24 sm:py-32 bg-obsidian text-filmstock">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber">02 / SERVICES</span>
+              <span class="h-px w-12 bg-border-dark"></span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight text-filmstock">
+              What we craft, <span class="italic text-amber">frame by frame.</span>
+            </h2>
+          </div>
+          <p class="max-w-md text-sm sm:text-base text-muted leading-relaxed">
+            Select any service below to explore technical deliverables, focus areas, or start a tailored project enquiry directly.
+          </p>
+        </div>
+
+        <!-- Editorial Numbered Interactive Accordion List (01 - 05) -->
+        <div class="border-t border-border-dark divide-y divide-border-dark" id="services-accordion">
+
+          <!-- Service 01 -->
+          <div class="accordion-item group transition-colors" data-open="true">
+            <button type="button" class="accordion-trigger w-full py-7 sm:py-9 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber rounded-lg" aria-expanded="true">
+              <div class="flex items-baseline gap-5 sm:gap-10">
+                <span class="font-mono text-sm sm:text-base text-amber">01</span>
+                <h3 class="font-serif text-2xl sm:text-4xl text-filmstock group-hover:text-amber transition-colors">
+                  Film &amp; OTT Subtitling
+                </h3>
+              </div>
+              <span class="accordion-icon shrink-0 w-10 h-10 rounded-full border border-border-dark flex items-center justify-center text-muted group-hover:border-amber group-hover:text-amber transition-all">
+                <svg class="w-4 h-4 transition-transform duration-300 rotate-45" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="pb-9 pl-0 sm:pl-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div class="lg:col-span-6 space-y-4">
+                    <p class="text-muted text-base leading-relaxed">
+                      Broadcast and theatrical-grade subtitling for feature films, episodic series, documentaries, short films, and festival screeners—formatted to strict streaming and distribution specifications.
+                    </p>
+                    <button type="button" data-enquire-service="Film & OTT Subtitling" class="service-enquire-btn inline-flex items-center gap-2 text-sm font-semibold text-amber hover:text-filmstock transition-colors pt-1">
+                      <span>Enquire about this</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
+                  <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-charcoal p-5 rounded-xl border border-border-dark">
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Deliverables</span>
+                      <p class="text-xs sm:text-sm text-filmstock font-mono">SRT, VTT, STL, EBU-TT, XML</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Focus</span>
+                      <p class="text-xs sm:text-sm text-filmstock">OTT &amp; Festival Compliance</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Best For</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Features, Series, Docs, Screeners</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 02 -->
+          <div class="accordion-item group transition-colors" data-open="false">
+            <button type="button" class="accordion-trigger w-full py-7 sm:py-9 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber rounded-lg" aria-expanded="false">
+              <div class="flex items-baseline gap-5 sm:gap-10">
+                <span class="font-mono text-sm sm:text-base text-amber">02</span>
+                <h3 class="font-serif text-2xl sm:text-4xl text-filmstock group-hover:text-amber transition-colors">
+                  Localization &amp; Cultural Adaptation
+                </h3>
+              </div>
+              <span class="accordion-icon shrink-0 w-10 h-10 rounded-full border border-border-dark flex items-center justify-center text-muted group-hover:border-amber group-hover:text-amber transition-all">
+                <svg class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="pb-9 pl-0 sm:pl-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div class="lg:col-span-6 space-y-4">
+                    <p class="text-muted text-base leading-relaxed">
+                      Translating meaning, not just dictionary definitions. We adapt idioms, humor, slang, cultural references, and character voice so stories resonate authentically with new audiences across languages.
+                    </p>
+                    <button type="button" data-enquire-service="Localization & Cultural Adaptation" class="service-enquire-btn inline-flex items-center gap-2 text-sm font-semibold text-amber hover:text-filmstock transition-colors pt-1">
+                      <span>Enquire about this</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
+                  <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-charcoal p-5 rounded-xl border border-border-dark">
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Deliverables</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Adapted Scripts &amp; Timed Files</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Focus</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Idioms, Humor &amp; Character Voice</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Best For</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Cross-Regional Releases &amp; Comedy</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 03 -->
+          <div class="accordion-item group transition-colors" data-open="false">
+            <button type="button" class="accordion-trigger w-full py-7 sm:py-9 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber rounded-lg" aria-expanded="false">
+              <div class="flex items-baseline gap-5 sm:gap-10">
+                <span class="font-mono text-sm sm:text-base text-amber">03</span>
+                <h3 class="font-serif text-2xl sm:text-4xl text-filmstock group-hover:text-amber transition-colors">
+                  SDH &amp; Closed Captioning
+                </h3>
+              </div>
+              <span class="accordion-icon shrink-0 w-10 h-10 rounded-full border border-border-dark flex items-center justify-center text-muted group-hover:border-amber group-hover:text-amber transition-all">
+                <svg class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="pb-9 pl-0 sm:pl-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div class="lg:col-span-6 space-y-4">
+                    <p class="text-muted text-base leading-relaxed">
+                      Thoughtful Subtitles for the Deaf and Hard of Hearing (SDH) and Closed Captions—incorporating clear speaker identification, musical moods, and atmospheric sound cues that complete the sensory experience.
+                    </p>
+                    <button type="button" data-enquire-service="SDH & Closed Captioning" class="service-enquire-btn inline-flex items-center gap-2 text-sm font-semibold text-amber hover:text-filmstock transition-colors pt-1">
+                      <span>Enquire about this</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
+                  <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-charcoal p-5 rounded-xl border border-border-dark">
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Deliverables</span>
+                      <p class="text-xs sm:text-sm text-filmstock font-mono">SDH SRT, SCC, TTML, WebVTT</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Focus</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Speaker IDs &amp; Sound Design Cues</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Best For</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Accessible Releases &amp; Broadcast</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 04 -->
+          <div class="accordion-item group transition-colors" data-open="false">
+            <button type="button" class="accordion-trigger w-full py-7 sm:py-9 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber rounded-lg" aria-expanded="false">
+              <div class="flex items-baseline gap-5 sm:gap-10">
+                <span class="font-mono text-sm sm:text-base text-amber">04</span>
+                <h3 class="font-serif text-2xl sm:text-4xl text-filmstock group-hover:text-amber transition-colors">
+                  Spotting, Timing &amp; Technical QC
+                </h3>
+              </div>
+              <span class="accordion-icon shrink-0 w-10 h-10 rounded-full border border-border-dark flex items-center justify-center text-muted group-hover:border-amber group-hover:text-amber transition-all">
+                <svg class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="pb-9 pl-0 sm:pl-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div class="lg:col-span-6 space-y-4">
+                    <p class="text-muted text-base leading-relaxed">
+                      Already have a translated script or rough subtitle file? We refine in/out timecodes to exact frames, align cues to shot changes, optimize reading speed (CPS), and balance line breaks for effortless viewing.
+                    </p>
+                    <button type="button" data-enquire-service="Spotting, Timing & Technical QC" class="service-enquire-btn inline-flex items-center gap-2 text-sm font-semibold text-amber hover:text-filmstock transition-colors pt-1">
+                      <span>Enquire about this</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
+                  <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-charcoal p-5 rounded-xl border border-border-dark">
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Deliverables</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Master Templates &amp; QC Reports</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Focus</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Frame Sync, CPS &amp; Line Balancing</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Best For</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Post-Production &amp; Existing Files</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Service 05 -->
+          <div class="accordion-item group transition-colors" data-open="false">
+            <button type="button" class="accordion-trigger w-full py-7 sm:py-9 flex items-center justify-between gap-4 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-amber rounded-lg" aria-expanded="false">
+              <div class="flex items-baseline gap-5 sm:gap-10">
+                <span class="font-mono text-sm sm:text-base text-amber">05</span>
+                <h3 class="font-serif text-2xl sm:text-4xl text-filmstock group-hover:text-amber transition-colors">
+                  Digital, Commercial &amp; Creator Captions
+                </h3>
+              </div>
+              <span class="accordion-icon shrink-0 w-10 h-10 rounded-full border border-border-dark flex items-center justify-center text-muted group-hover:border-amber group-hover:text-amber transition-all">
+                <svg class="w-4 h-4 transition-transform duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+              </span>
+            </button>
+            <div class="accordion-content">
+              <div class="accordion-inner">
+                <div class="pb-9 pl-0 sm:pl-16 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                  <div class="lg:col-span-6 space-y-4">
+                    <p class="text-muted text-base leading-relaxed">
+                      High-impact, rhythm-matched captions built for sound-off mobile viewing and fast-paced storytelling across ad campaigns, trailers, brand films, reels, and digital creator series.
+                    </p>
+                    <button type="button" data-enquire-service="Digital, Commercial & Creator Captions" class="service-enquire-btn inline-flex items-center gap-2 text-sm font-semibold text-amber hover:text-filmstock transition-colors pt-1">
+                      <span>Enquire about this</span>
+                      <span aria-hidden="true">&rarr;</span>
+                    </button>
+                  </div>
+                  <div class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-4 bg-charcoal p-5 rounded-xl border border-border-dark">
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Deliverables</span>
+                      <p class="text-xs sm:text-sm text-filmstock">SRT, VTT &amp; Burn-In Ready Text</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Focus</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Pacing, Retention &amp; Brand Voice</p>
+                    </div>
+                    <div>
+                      <span class="block font-mono text-[10px] uppercase tracking-widest text-muted mb-1.5">Best For</span>
+                      <p class="text-xs sm:text-sm text-filmstock">Campaigns, Trailers, Reels &amp; Brands</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         5. INTERACTIVE "THE CRAFT IN ACTION" LAB (WARM OFF-WHITE)
+         =================================================================== -->
+    <section id="craft" class="py-24 sm:py-32 bg-filmstock text-ink border-y border-border-light">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-8 mb-12 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-muted-light">03 / THE CRAFT LAB</span>
+              <span class="h-px w-12 bg-border-light"></span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight text-ink">
+              The difference you <span class="italic">don't</span> notice—<br class="hidden sm:inline" />until it's missing.
+            </h2>
+          </div>
+
+          <!-- Interactive Lab Tabs -->
+          <div class="flex flex-wrap gap-2" role="tablist" aria-label="Subtitle Craft Lab Examples">
+            <button type="button" role="tab" aria-selected="true" data-lab-tab="dialogue" class="lab-tab-btn px-4 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all bg-ink text-filmstock font-medium">
+              01. Dramatic Dialogue
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-lab-tab="comedy" class="lab-tab-btn px-4 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all bg-filmstock-dark text-ink/70 hover:text-ink border border-border-light">
+              02. Comedy &amp; Idiom
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-lab-tab="sdh" class="lab-tab-btn px-4 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all bg-filmstock-dark text-ink/70 hover:text-ink border border-border-light">
+              03. SDH Sound Design
+            </button>
+          </div>
+        </div>
+
+        <!-- Side-by-Side Comparison Panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 sm:gap-8 reveal">
+
+          <!-- BEFORE: Generic / Machine Captions -->
+          <div class="rounded-2xl bg-filmstock-dark/65 border border-border-light p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-border-light mb-6">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-red-600/80"></span>
+                  <span class="font-mono text-xs uppercase tracking-widest font-semibold text-ink">Generic / Machine Captions</span>
+                </div>
+                <span id="lab-before-cps" class="font-mono text-xs px-2.5 py-1 rounded bg-red-100 text-red-800 border border-red-200">26.4 CPS &bull; RUSHED</span>
+              </div>
+
+              <!-- Simulated Screen Frame (Before) -->
+              <div class="rounded-xl bg-[#1A1A1E] p-6 sm:p-8 min-h-[175px] flex flex-col justify-between relative overflow-hidden">
+                <div class="flex justify-between font-mono text-[10px] text-muted/60">
+                  <span id="lab-before-tc">00:14:22:03 &rarr; 00:14:24:01</span>
+                  <span class="text-red-400">SHOT CUT BLEED</span>
+                </div>
+                <div class="my-4 text-center">
+                  <p id="lab-before-text" class="text-white/90 font-sans text-sm sm:text-base leading-relaxed">
+                    Wait I really don't think that we should be going back to the<br />
+                    house because honestly nobody is going to be waiting for us there anymore.
+                  </p>
+                </div>
+                <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full w-4/5 bg-red-500/70"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Red Flag Annotations -->
+            <div class="mt-6">
+              <span class="block font-mono text-[11px] uppercase tracking-widest text-muted-light mb-3">What breaks immersion:</span>
+              <ul id="lab-before-issues" class="space-y-2 text-sm text-ink/80">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-600 font-mono text-xs mt-0.5">&#10005;</span>
+                  <span>Awkward line break splits the phrase &ldquo;to the / house&rdquo;.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-600 font-mono text-xs mt-0.5">&#10005;</span>
+                  <span>Unedited filler words push reading speed past comfortable limits.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-red-600 font-mono text-xs mt-0.5">&#10005;</span>
+                  <span>Cue crosses a visual shot cut, forcing the viewer's eye to re-read.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- AFTER: Fill in the Blanks Craft -->
+          <div class="rounded-2xl bg-obsidian text-filmstock border border-border-dark p-6 sm:p-8 flex flex-col justify-between shadow-xl">
+            <div>
+              <div class="flex items-center justify-between gap-2 pb-4 border-b border-border-dark mb-6">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber"></span>
+                  <span class="font-mono text-xs uppercase tracking-widest font-semibold text-amber">Fill in the Blanks Craft</span>
+                </div>
+                <span id="lab-after-cps" class="font-mono text-xs px-2.5 py-1 rounded bg-amber/15 text-amber border border-amber/30">15.2 CPS &bull; IDEAL</span>
+              </div>
+
+              <!-- Simulated Screen Frame (After) -->
+              <div class="rounded-xl bg-[#070709] border border-border-dark p-6 sm:p-8 min-h-[175px] flex flex-col justify-between relative overflow-hidden">
+                <div class="flex justify-between font-mono text-[10px] text-muted/70">
+                  <span id="lab-after-tc">00:14:22:00 &rarr; 00:14:24:18</span>
+                  <span class="text-amber">FRAME-SYNCED</span>
+                </div>
+                <div class="my-4 text-center">
+                  <p id="lab-after-text" class="cinema-sub-shadow text-amber font-sans font-medium text-base sm:text-lg leading-snug">
+                    We shouldn't go back.<br />
+                    Nobody's waiting for us anymore.
+                  </p>
+                </div>
+                <div class="h-1 w-full bg-white/10 rounded-full overflow-hidden">
+                  <div class="h-full w-3/5 bg-amber"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Craft Notes -->
+            <div class="mt-6">
+              <span class="block font-mono text-[11px] uppercase tracking-widest text-muted mb-3">Why it works effortlessly:</span>
+              <ul id="lab-after-wins" class="space-y-2 text-sm text-filmstock/85">
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber font-mono text-xs mt-0.5">&#10003;</span>
+                  <span>Clean bottom-heavy pyramid structure keeps eye movement minimal.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber font-mono text-xs mt-0.5">&#10003;</span>
+                  <span>Tightened phrasing preserves emotional weight at an ideal reading pace.</span>
+                </li>
+                <li class="flex items-start gap-2.5">
+                  <span class="text-amber font-mono text-xs mt-0.5">&#10003;</span>
+                  <span>Locked to the exact shot change with a clean two-frame safety buffer.</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         6. PROCESS & DIFFERENTIATORS SECTION (DARK)
+         =================================================================== -->
+    <section id="process" class="py-24 sm:py-32 bg-obsidian text-filmstock">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Header -->
+        <div class="max-w-3xl mb-16 reveal">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber">04 / WORKFLOW</span>
+            <span class="h-px w-12 bg-border-dark"></span>
+          </div>
+          <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight">
+            From rough cut to <span class="italic text-amber">final reel.</span>
+          </h2>
+        </div>
+
+        <!-- 4-Step Timeline Track -->
+        <div class="relative reveal">
+          <!-- Connecting Timeline Track Line (Desktop) -->
+          <div class="hidden lg:block absolute top-6 left-0 right-0 h-px bg-border-dark" aria-hidden="true"></div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Step 1 -->
+            <div class="relative pt-2 lg:pt-12">
+              <div class="lg:absolute lg:top-0 lg:left-0 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal border border-border-dark font-mono text-xs text-amber mb-4">
+                <span>[00:01]</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-filmstock mb-3">Media &amp; Brief Intake</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                We review your screener, target platforms, language pairs, frame rate, and tone references to lock technical and creative guidelines before a single cue is written.
+              </p>
+            </div>
+
+            <!-- Step 2 -->
+            <div class="relative pt-2 lg:pt-12">
+              <div class="lg:absolute lg:top-0 lg:left-0 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal border border-border-dark font-mono text-xs text-amber mb-4">
+                <span>[00:02]</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-filmstock mb-3">Translation &amp; Adaptation</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Native-level linguists translate and culturally adapt dialogue, preserving voice, subtext, idioms, and comedic timing without losing the soul of the original script.
+              </p>
+            </div>
+
+            <!-- Step 3 -->
+            <div class="relative pt-2 lg:pt-12">
+              <div class="lg:absolute lg:top-0 lg:left-0 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal border border-border-dark font-mono text-xs text-amber mb-4">
+                <span>[00:03]</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-filmstock mb-3">Frame-Accurate Spotting</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                Every subtitle cue is timed to the exact frame—respecting shot changes, audio waveforms, reading speed (CPS), and balanced two-line breaks.
+              </p>
+            </div>
+
+            <!-- Step 4 -->
+            <div class="relative pt-2 lg:pt-12">
+              <div class="lg:absolute lg:top-0 lg:left-0 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-charcoal border border-border-dark font-mono text-xs text-amber mb-4">
+                <span>[00:04]</span>
+              </div>
+              <h3 class="font-serif text-2xl sm:text-3xl text-filmstock mb-3">Linguistic &amp; Technical QC</h3>
+              <p class="text-sm text-muted leading-relaxed">
+                A dedicated second pair of eyes reviews the full playback in context, verifying spelling, formatting, sync integrity, and platform compliance before delivery.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Differentiator Pillars -->
+        <div class="mt-20 pt-16 border-t border-border-dark grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+          <div class="p-6 rounded-2xl bg-charcoal border border-border-dark hover:border-amber/40 transition-colors">
+            <span class="font-mono text-xs text-amber block mb-3">PILLAR 01</span>
+            <h4 class="font-semibold text-base text-filmstock mb-2">Human-First Nuance</h4>
+            <p class="text-sm text-muted leading-relaxed">Every project is crafted and reviewed by real people who understand subtext, emotion, and storytelling rhythm.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-charcoal border border-border-dark hover:border-amber/40 transition-colors">
+            <span class="font-mono text-xs text-amber block mb-3">PILLAR 02</span>
+            <h4 class="font-semibold text-base text-filmstock mb-2">Invisible Reading Flow</h4>
+            <p class="text-sm text-muted leading-relaxed">Carefully balanced phrasing and line geometry ensure viewers stay immersed in the visuals, never fighting text.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-charcoal border border-border-dark hover:border-amber/40 transition-colors">
+            <span class="font-mono text-xs text-amber block mb-3">PILLAR 03</span>
+            <h4 class="font-semibold text-base text-filmstock mb-2">Broadcast-Ready Specs</h4>
+            <p class="text-sm text-muted leading-relaxed">Clean, validated files delivered in exact industry formats ready for festivals, OTT platforms, and broadcast ingest.</p>
+          </div>
+          <div class="p-6 rounded-2xl bg-charcoal border border-border-dark hover:border-amber/40 transition-colors">
+            <span class="font-mono text-xs text-amber block mb-3">PILLAR 04</span>
+            <h4 class="font-semibold text-base text-filmstock mb-2">Collaborative Turnaround</h4>
+            <p class="text-sm text-muted leading-relaxed">Direct communication with your post-production team, flexible revisions on cut updates, and dependable delivery timelines.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         7. INSTAGRAM / SOCIAL SHOWCASE BAND (WARM OFF-WHITE)
+         =================================================================== -->
+    <section class="py-24 sm:py-32 bg-filmstock text-ink border-y border-border-light">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <!-- Header Row -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 reveal">
+          <div>
+            <div class="flex items-center gap-3 mb-4">
+              <span class="font-mono text-xs uppercase tracking-[0.2em] text-muted-light">05 / ON INSTAGRAM</span>
+              <span class="h-px w-12 bg-border-light"></span>
+            </div>
+            <h2 class="font-serif text-4xl sm:text-5xl text-ink leading-tight">
+              Behind the frames &amp; <span class="italic">language notes.</span>
+            </h2>
+            <p class="mt-3 text-base text-muted-light max-w-xl">
+              Follow <span class="font-semibold text-ink">@fillintheblankscompany</span> on Instagram for our latest updates, subtitling craft reflections, and visual storytelling notes.
+            </p>
+          </div>
+
+          <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 rounded-full bg-ink text-filmstock text-sm font-semibold hover:bg-obsidian/85 transition-all shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ink">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+            </svg>
+            <span>Follow @fillintheblankscompany</span>
+          </a>
+        </div>
+
+        <!-- Curated Editorial Typographic Grid (Styled like Brand Craft Posts) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 reveal">
+
+          <!-- Editorial Tile 1 -->
+          <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="group aspect-square rounded-2xl bg-obsidian text-filmstock p-6 flex flex-col justify-between border border-border-dark hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center justify-between font-mono text-[10px] text-muted uppercase tracking-widest">
+              <span>NOTE 01</span>
+              <span class="text-amber group-hover:translate-x-0.5 transition-transform">&nearr;</span>
+            </div>
+            <div>
+              <p class="font-serif italic text-3xl text-amber leading-tight mb-2">
+                [silently judging bad captions]
+              </p>
+              <p class="text-xs text-muted">Why SDH cues deserve as much care as dialogue.</p>
+            </div>
+            <div class="font-mono text-[10px] text-muted/70">@fillintheblankscompany</div>
+          </a>
+
+          <!-- Editorial Tile 2 -->
+          <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="group aspect-square rounded-2xl bg-amber text-obsidian p-6 flex flex-col justify-between hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center justify-between font-mono text-[10px] text-obsidian/70 uppercase tracking-widest">
+              <span>NOTE 02</span>
+              <span class="group-hover:translate-x-0.5 transition-transform">&nearr;</span>
+            </div>
+            <div>
+              <p class="font-mono text-xs uppercase tracking-widest mb-2 text-obsidian/70">THE 2-LINE RULE</p>
+              <p class="font-serif text-3xl leading-tight">
+                Never let a subtitle cover the actor's eyes.
+              </p>
+            </div>
+            <div class="font-mono text-[10px] text-obsidian/70">@fillintheblankscompany</div>
+          </a>
+
+          <!-- Editorial Tile 3 -->
+          <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="group aspect-square rounded-2xl bg-charcoal text-filmstock p-6 flex flex-col justify-between border border-border-dark hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center justify-between font-mono text-[10px] text-muted uppercase tracking-widest">
+              <span>NOTE 03</span>
+              <span class="text-amber group-hover:translate-x-0.5 transition-transform">&nearr;</span>
+            </div>
+            <div class="space-y-2">
+              <div class="font-mono text-xs text-amber">00:01:08:14</div>
+              <p class="font-serif text-3xl leading-tight">
+                Timing is half the translation.
+              </p>
+            </div>
+            <div class="font-mono text-[10px] text-muted/70">@fillintheblankscompany</div>
+          </a>
+
+          <!-- Editorial Tile 4 -->
+          <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="group aspect-square rounded-2xl bg-filmstock-dark text-ink p-6 flex flex-col justify-between border border-border-light hover:-translate-y-1 transition-all duration-300">
+            <div class="flex items-center justify-between font-mono text-[10px] text-muted-light uppercase tracking-widest">
+              <span>NOTE 04</span>
+              <span class="text-ink group-hover:translate-x-0.5 transition-transform">&nearr;</span>
+            </div>
+            <div>
+              <p class="font-serif text-3xl leading-tight mb-2">
+                Great localization feels <span class="italic underline decoration-amber decoration-2 underline-offset-4">native</span>, not translated.
+              </p>
+            </div>
+            <div class="font-mono text-[10px] text-muted-light">@fillintheblankscompany</div>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         8. CONTACT & PROJECT ENQUIRY SECTION (DARK)
+         =================================================================== -->
+    <section id="contact" class="py-24 sm:py-32 bg-obsidian text-filmstock">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-14 lg:gap-16 items-start">
+
+          <!-- Left Column: Editorial Invitation & Direct Channels -->
+          <div class="lg:col-span-5 space-y-8 reveal">
+            <div>
+              <div class="flex items-center gap-3 mb-4">
+                <span class="font-mono text-xs uppercase tracking-[0.2em] text-amber">06 / START A PROJECT</span>
+                <span class="h-px w-12 bg-border-dark"></span>
+              </div>
+              <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl leading-tight">
+                Have a cut ready? Let's <span class="italic text-amber">fill in the blanks.</span>
+              </h2>
+              <p class="mt-5 text-base text-muted leading-relaxed">
+                Share your runtime, source and target languages, and delivery timeline. We'll respond with a clear scope, workflow plan, and transparent quote.
+              </p>
+            </div>
+
+            <!-- Direct Channels -->
+            <div class="space-y-4 pt-4 border-t border-border-dark">
+              <!-- Instagram Direct Link -->
+              <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="group flex items-center justify-between p-4 rounded-xl bg-charcoal border border-border-dark hover:border-amber/60 transition-all">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-obsidian border border-border-dark flex items-center justify-center text-amber">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-mono uppercase tracking-wider text-muted">Instagram DM</span>
+                    <span class="text-sm font-medium text-filmstock group-hover:text-amber transition-colors">@fillintheblankscompany</span>
+                  </div>
+                </div>
+                <span class="text-muted group-hover:text-amber transition-colors">&rarr;</span>
+              </a>
+
+              <!-- WhatsApp Quick Brief CTA -->
+              <button type="button" id="whatsapp-modal-trigger" class="w-full text-left group flex items-center justify-between p-4 rounded-xl bg-charcoal border border-border-dark hover:border-amber/60 transition-all focus:outline-none focus-visible:ring-2 focus-visible:ring-amber">
+                <div class="flex items-center gap-3.5">
+                  <div class="w-10 h-10 rounded-full bg-obsidian border border-border-dark flex items-center justify-center text-amber">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                    </svg>
+                  </div>
+                  <div>
+                    <span class="block text-xs font-mono uppercase tracking-wider text-muted">Quick Project Brief</span>
+                    <span class="text-sm font-medium text-filmstock group-hover:text-amber transition-colors">Prepare a WhatsApp / DM Brief</span>
+                  </div>
+                </div>
+                <span class="text-muted group-hover:text-amber transition-colors">&rarr;</span>
+              </button>
+            </div>
+
+            <!-- Helpful Brief Checklist -->
+            <div class="p-5 rounded-xl bg-charcoal/50 border border-border-dark/80">
+              <span class="block font-mono text-[11px] uppercase tracking-widest text-amber mb-2.5">Helpful Details to Include</span>
+              <ul class="space-y-1.5 text-xs sm:text-sm text-muted">
+                <li>&bull; Approximate runtime (e.g., 90 min feature, 60s reel)</li>
+                <li>&bull; Source &amp; target language(s)</li>
+                <li>&bull; Preferred output format (SRT, VTT, STL, SDH, etc.)</li>
+                <li>&bull; Target delivery date or festival deadline</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Right Column: Functional Accessible Contact Form -->
+          <div class="lg:col-span-7 reveal reveal-delay-1">
+            <div class="rounded-2xl bg-charcoal border border-border-dark p-6 sm:p-10">
+
+              <!-- Contact Form -->
+              <form id="enquiry-form" novalidate class="space-y-6">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Full Name -->
+                  <div>
+                    <label for="full-name" class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">
+                      Full Name <span class="text-amber">*</span>
+                    </label>
+                    <input type="text" id="full-name" name="fullName" required placeholder="Your name" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-border-dark text-filmstock placeholder-muted/50 text-sm focus:outline-none focus:border-amber transition-colors" />
+                    <p id="error-full-name" class="hidden mt-1.5 text-xs text-red-400">Please enter your full name.</p>
+                  </div>
+
+                  <!-- Email Address -->
+                  <div>
+                    <label for="email" class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">
+                      Email Address <span class="text-amber">*</span>
+                    </label>
+                    <input type="email" id="email" name="email" required placeholder="you@studio.com" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-border-dark text-filmstock placeholder-muted/50 text-sm focus:outline-none focus:border-amber transition-colors" />
+                    <p id="error-email" class="hidden mt-1.5 text-xs text-red-400">Please enter a valid email address.</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                  <!-- Phone / WhatsApp -->
+                  <div>
+                    <label for="phone" class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">
+                      Phone / WhatsApp <span class="text-muted/60 normal-case">(optional)</span>
+                    </label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91 / International number" class="w-full px-4 py-3 rounded-xl bg-obsidian border border-border-dark text-filmstock placeholder-muted/50 text-sm focus:outline-none focus:border-amber transition-colors" />
+                  </div>
+
+                  <!-- Service / Enquiry Type -->
+                  <div>
+                    <label for="enquiry-type" class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">
+                      Service / Enquiry Type <span class="text-amber">*</span>
+                    </label>
+                    <div class="relative">
+                      <select id="enquiry-type" name="enquiryType" required class="w-full appearance-none px-4 py-3 pr-10 rounded-xl bg-obsidian border border-border-dark text-filmstock text-sm focus:outline-none focus:border-amber transition-all cursor-pointer">
+                        <option value="Film & OTT Subtitling">Film &amp; OTT Subtitling</option>
+                        <option value="Localization & Cultural Adaptation">Localization &amp; Cultural Adaptation</option>
+                        <option value="SDH & Closed Captioning">SDH &amp; Closed Captioning</option>
+                        <option value="Spotting, Timing & Technical QC">Spotting, Timing &amp; Technical QC</option>
+                        <option value="Digital, Commercial & Creator Captions">Digital, Commercial &amp; Creator Captions</option>
+                        <option value="General / Custom Collaboration">General / Custom Collaboration</option>
+                      </select>
+                      <span class="pointer-events-none absolute inset-y-0 right-3.5 flex items-center text-muted">
+                        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                          <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                        </svg>
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Project Details & Message -->
+                <div>
+                  <label for="project-message" class="block font-mono text-xs uppercase tracking-wider text-muted mb-2">
+                    Project Details &amp; Message <span class="text-amber">*</span>
+                  </label>
+                  <textarea id="project-message" name="message" rows="5" required placeholder="Tell us about your film, series, or campaign—runtime, languages, deliverables, and target deadline..." class="w-full px-4 py-3 rounded-xl bg-obsidian border border-border-dark text-filmstock placeholder-muted/50 text-sm leading-relaxed focus:outline-none focus:border-amber transition-colors resize-y"></textarea>
+                  <p id="error-message" class="hidden mt-1.5 text-xs text-red-400">Please share a few details about your project.</p>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                  <button type="submit" class="inline-flex items-center justify-center gap-2.5 px-8 py-3.5 rounded-full bg-amber text-obsidian font-semibold text-sm sm:text-base hover:bg-amber-dim transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-filmstock">
+                    <span>Send Project Enquiry</span>
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                    </svg>
+                  </button>
+                  <span class="font-mono text-[11px] text-muted">Confidentiality respected on all screeners.</span>
+                </div>
+              </form>
+
+              <!-- Inline Confirmation State (Hidden initially) -->
+              <div id="enquiry-confirmation" class="hidden py-6 space-y-6" role="status" aria-live="polite">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber/15 border border-amber/30 font-mono text-xs text-amber">
+                  <span>&#10003; ENQUIRY LOGGED</span>
+                </div>
+                <div>
+                  <h3 class="font-serif text-3xl sm:text-4xl text-filmstock">
+                    Thank you, <span id="confirm-name" class="italic text-amber"></span>.
+                  </h3>
+                  <p class="mt-2 text-sm sm:text-base text-muted leading-relaxed">
+                    Your project brief for <strong id="confirm-service" class="text-filmstock font-medium"></strong> is ready. You can also copy this summary to share directly on Instagram DM or WhatsApp.
+                  </p>
+                </div>
+
+                <!-- Brief Summary Box -->
+                <div class="p-4 rounded-xl bg-obsidian border border-border-dark font-mono text-xs text-muted space-y-1.5">
+                  <div><span class="text-filmstock">Email:</span> <span id="confirm-email"></span></div>
+                  <div><span class="text-filmstock">Service:</span> <span id="confirm-service-line"></span></div>
+                  <div><span class="text-filmstock">Brief:</span> <span id="confirm-message"></span></div>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2">
+                  <button type="button" id="copy-brief-btn" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber text-obsidian text-xs sm:text-sm font-semibold hover:bg-amber-dim transition-colors">
+                    <span id="copy-brief-label">Copy Brief Summary</span>
+                  </button>
+                  <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border-dark text-xs sm:text-sm text-filmstock hover:border-amber hover:text-amber transition-colors">
+                    Open Instagram DM &nearr;
+                  </a>
+                  <button type="button" id="reset-form-btn" class="inline-flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm text-muted hover:text-filmstock transition-colors">
+                    Send another enquiry
+                  </button>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =====================================================================
+       9. MINIMALIST CINEMA-CREDITS FOOTER
+       ===================================================================== -->
+  <footer class="bg-obsidian border-t border-border-dark pt-16 pb-12 text-filmstock">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-12 border-b border-border-dark/80">
+        <!-- Brand Mark -->
+        <div>
+          <a href="#top" class="font-mono text-sm tracking-[0.18em] uppercase font-medium text-filmstock inline-flex items-center">
+            FILL IN THE
+            <span class="relative inline-flex items-center ml-2 px-1 text-amber font-semibold">
+              <span>BLANKS</span>
+              <span class="absolute left-0 right-0 -bottom-0.5 h-[2px] bg-amber"></span>
+            </span>
+          </a>
+          <p class="mt-2.5 text-xs sm:text-sm text-muted max-w-sm">
+            Subtitling, captioning, and audiovisual localization crafted with editorial precision.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <nav class="flex flex-wrap items-center gap-x-7 gap-y-3 text-sm text-muted" aria-label="Footer Navigation">
+          <a href="#about" class="hover:text-filmstock transition-colors">About</a>
+          <a href="#services" class="hover:text-filmstock transition-colors">Services</a>
+          <a href="#craft" class="hover:text-filmstock transition-colors">The Craft</a>
+          <a href="#process" class="hover:text-filmstock transition-colors">Process</a>
+          <a href="#contact" class="hover:text-filmstock transition-colors">Contact</a>
+          <a href="https://www.instagram.com/fillintheblankscompany/?hl=en" target="_blank" rel="noopener noreferrer" class="text-amber hover:text-filmstock transition-colors">Instagram &nearr;</a>
+        </nav>
+      </div>
+
+      <!-- Cinema End-Credits Bottom Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-muted">
+        <p>&copy; <span id="current-year">2026</span> Fill in the Blanks Company. All rights reserved.</p>
+        <div class="flex items-center gap-3">
+          <span>END OF REEL</span>
+          <span class="text-border-dark">&bull;</span>
+          <a href="#top" class="hover:text-amber transition-colors">BACK TO TOP &uarr;</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       WHATSAPP / QUICK BRIEF MODAL (Accessible, No alert())
+       ===================================================================== -->
+  <div id="whatsapp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="whatsapp-modal-title">
+    <div class="relative w-full max-w-lg rounded-2xl bg-charcoal border border-border-dark p-6 sm:p-8 shadow-2xl">
+      <button type="button" id="close-whatsapp-modal" class="absolute top-4 right-4 p-2 rounded-lg text-muted hover:text-filmstock hover:bg-obsidian transition-colors" aria-label="Close modal">
+        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
+      </button>
+
+      <span class="font-mono text-[11px] uppercase tracking-widest text-amber">QUICK BRIEF HELPER</span>
+      <h3 id="whatsapp-modal-title" class="font-serif text-3xl text-filmstock mt-1">Message Fill in the Blanks</h3>
+      <p class="mt-2 text-sm text-muted leading-relaxed">
+        Copy this ready-to-send project brief template for WhatsApp or Instagram DM, or launch WhatsApp Web directly with your message pre-filled.
+      </p>
+
+      <textarea id="quick-brief-text" rows="5" class="mt-4 w-full p-3.5 rounded-xl bg-obsidian border border-border-dark font-mono text-xs text-filmstock leading-relaxed focus:outline-none focus:border-amber">Hi Fill in the Blanks Company!
+I'd like to enquire about subtitling / localization.
+• Project Type: [Film / Series / Reel / Campaign]
+• Runtime: [e.g., 20 mins]
+• Languages: [Source -> Target]
+• Target Deadline: [Date]</textarea>
+
+      <div class="mt-5 flex flex-wrap items-center gap-3">
+        <button type="button" id="copy-quick-brief" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-amber text-obsidian text-xs sm:text-sm font-semibold hover:bg-amber-dim transition-colors">
+          <span id="copy-quick-brief-label">Copy Message</span>
+        </button>
+        <a id="open-whatsapp-link" href="https://wa.me/?text=Hi%20Fill%20in%20the%20Blanks%20Company!" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-border-dark text-xs sm:text-sm text-filmstock hover:border-amber hover:text-amber transition-colors">
+          Open in WhatsApp &nearr;
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       JAVASCRIPT: INTERACTIONS, 24FPS TIMECODE, CRAFT LAB & FORM SYNC
+       ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+         1. UTILITY: Safe Clipboard Copy (works inside iframes)
+         ------------------------------------------------------------------- */
+      function copyTextSafe(text, buttonLabelEl, originalText) {
+        try {
+          const tempArea = document.createElement('textarea');
+          tempArea.value = text;
+          tempArea.setAttribute('readonly', '');
+          tempArea.style.position = 'fixed';
+          tempArea.style.opacity = '0';
+          document.body.appendChild(tempArea);
+          tempArea.select();
+          document.execCommand('copy');
+          document.body.removeChild(tempArea);
+
+          if (buttonLabelEl) {
+            buttonLabelEl.textContent = 'Copied ✓';
+            setTimeout(() => {
+              buttonLabelEl.textContent = originalText;
+            }, 2200);
+          }
+        } catch (err) {
+          console.error('Copy failed:', err);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+         2. MOBILE MENU DRAWER
+         ------------------------------------------------------------------- */
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const menuIconOpen = document.getElementById('menu-icon-open');
+      const menuIconClose = document.getElementById('menu-icon-close');
+      const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMobileMenu(isOpen) {
+        if (!mobileDrawer || !mobileMenuBtn) return;
+        mobileDrawer.classList.toggle('hidden', !isOpen);
+        menuIconOpen.classList.toggle('hidden', isOpen);
+        menuIconClose.classList.toggle('hidden', !isOpen);
+        mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
+      }
+
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener('click', () => {
+          const isCurrentlyOpen = !mobileDrawer.classList.contains('hidden');
+          setMobileMenu(!isCurrentlyOpen);
+        });
+      }
+
+      mobileNavLinks.forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      /* -------------------------------------------------------------------
+         3. HERO ANIMATED BLANK WORD CYCLER
+         ------------------------------------------------------------------- */
+      const heroBlankWord = document.getElementById('hero-blank-word');
+      const cycleWords = ['blanks.', 'nuance.', 'rhythm.', 'meaning.'];
+      let wordIndex = 0;
+
+      if (heroBlankWord) {
+        setInterval(() => {
+          heroBlankWord.classList.add('exit');
+          setTimeout(() => {
+            wordIndex = (wordIndex + 1) % cycleWords.length;
+            heroBlankWord.textContent = cycleWords[wordIndex];
+            heroBlankWord.classList.remove('exit');
+            heroBlankWord.classList.add('enter');
+            // Trigger reflow
+            void heroBlankWord.offsetWidth;
+            heroBlankWord.classList.remove('enter');
+          }, 340);
+        }, 3200);
+      }
+
+      /* -------------------------------------------------------------------
+         4. INTERACTIVE WIDESCREEN 24 FPS SUBTITLE PLAYER
+         ------------------------------------------------------------------- */
+      const playerTracks = {
+        cinema: {
+          sceneLabel: 'REEL 01 // CINEMA DIALOGUE',
+          cpsBadge: '14.4 CPS • BALANCED',
+          contextNote: 'Shot-synced timing • Natural breath breaks',
+          colorClass: 'text-amber',
+          cues: [
+            ['Some silences carry more weight', 'than the words we leave behind.'],
+            ['If you listen closely to the room,', 'the story is already speaking.'],
+            ['Every pause has a pulse—', 'we simply give it a voice.']
+          ]
+        },
+        adaptation: {
+          sceneLabel: 'REEL 02 // CULTURAL ADAPTATION',
+          cpsBadge: '15.1 CPS • IDIOMATIC',
+          contextNote: 'Preserving humor, regional subtext & character voice',
+          colorClass: 'text-amber',
+          cues: [
+            ['Literal translation gets the words right', 'and the feeling completely wrong.'],
+            ['We keep the wit, the warmth,', 'and the sting of every punchline.'],
+            ['Different language on screen—', 'exact same heartbeat in the room.']
+          ]
+        },
+        sdh: {
+          sceneLabel: 'REEL 03 // SDH & ACCESSIBILITY',
+          cpsBadge: '13.8 CPS • ACCESSIBLE',
+          contextNote: 'Speaker IDs, atmospheric music & off-screen cues',
+          colorClass: 'text-filmstock',
+          cues: [
+            ['[distant rain pattering on glass]', '[soft cello chord swells]'],
+            ['NARRATOR: You don’t need to hear a room', 'to feel the tension shift inside it.'],
+            ['[projector clicks softly]', '[warm silence settles]']
+          ]
+        }
+      };
+
+      let currentMode = 'cinema';
+      let currentCueIdx = 0;
+      let isPlaying = true;
+      let totalFrames = 0; // 24 frames per second
+      let cueElapsedMs = 0;
+      const CUE_DURATION_MS = 3800;
+
+      const timecodeEl = document.getElementById('smpte-timecode');
+      const sceneLabelEl = document.getElementById('player-scene-label');
+      const cpsBadgeEl = document.getElementById('player-cps-badge');
+      const contextNoteEl = document.getElementById('player-context-note');
+      const subtitleDisplayEl = document.getElementById('subtitle-display');
+      const line1El = document.getElementById('subtitle-line-1');
+      const line2El = document.getElementById('subtitle-line-2');
+      const progressBarEl = document.getElementById('player-progress-bar');
+      const cueCounterEl = document.getElementById('player-cue-counter');
+      const toggleBtn = document.getElementById('player-toggle-btn');
+      const playIconEl = document.getElementById('player-play-icon');
+      const playTextEl = document.getElementById('player-play-text');
+      const modeButtons = document.querySelectorAll('.player-mode-btn');
+
+      function pad2(n) {
+        return String(n).padStart(2, '0');
+      }
+
+      function formatSMPTE(frames) {
+        const fps = 24;
+        const f = frames % fps;
+        const totalSeconds = Math.floor(frames / fps);
+        const s = totalSeconds % 60;
+        const totalMinutes = Math.floor(totalSeconds / 60);
+        const m = totalMinutes % 60;
+        const h = Math.floor(totalMinutes / 60) % 24;
+        return `${pad2(h)}:${pad2(m)}:${pad2(s)}:${pad2(f)}`;
+      }
+
+      function renderSubtitleCue(modeKey, cueIdx) {
+        const track = playerTracks[modeKey];
+        if (!track || !line1El || !line2El) return;
+
+        subtitleDisplayEl.classList.add('is-switching');
+        setTimeout(() => {
+          const [l1, l2] = track.cues[cueIdx];
+          line1El.textContent = l1;
+          line2El.textContent = l2;
+
+          // Update color styling for SDH vs Cinema
+          line1El.classList.remove('text-amber', 'text-filmstock');
+          line2El.classList.remove('text-amber', 'text-filmstock');
+          line1El.classList.add(track.colorClass);
+          line2El.classList.add(track.colorClass);
+
+          sceneLabelEl.textContent = track.sceneLabel;
+          cpsBadgeEl.textContent = track.cpsBadge;
+          contextNoteEl.textContent = track.contextNote;
+          cueCounterEl.textContent = `CUE ${pad2(cueIdx + 1)} / ${pad2(track.cues.length)}`;
+
+          subtitleDisplayEl.classList.remove('is-switching');
+        }, 180);
+      }
+
+      // Mode switch listeners
+      modeButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const mode = btn.getAttribute('data-player-mode');
+          if (!mode || mode === currentMode) return;
+          currentMode = mode;
+          currentCueIdx = 0;
+          cueElapsedMs = 0;
+
+          modeButtons.forEach((b) => {
+            const active = b.getAttribute('data-player-mode') === mode;
+            b.setAttribute('aria-selected', String(active));
+            if (active) {
+              b.className = 'player-mode-btn px-3 py-1.5 rounded-lg font-mono text-[11px] uppercase tracking-wider transition-all bg-amber text-obsidian font-semibold';
+            } else {
+              b.className = 'player-mode-btn px-3 py-1.5 rounded-lg font-mono text-[11px] uppercase tracking-wider transition-all bg-obsidian text-muted border border-border-dark hover:text-filmstock';
+            }
+          });
+
+          renderSubtitleCue(currentMode, currentCueIdx);
+        });
+      });
+
+      // Play / Pause toggle
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          isPlaying = !isPlaying;
+          playIconEl.innerHTML = isPlaying ? '&#10074;&#10074;' : '&#9654;';
+          playTextEl.textContent = isPlaying ? 'PAUSE' : 'PLAY';
+        });
+      }
+
+      // 24 FPS Loop (41.66ms per frame)
+      const FRAME_MS = 1000 / 24;
+      setInterval(() => {
+        if (!isPlaying) return;
+        totalFrames += 1;
+        cueElapsedMs += FRAME_MS;
+
+        if (timecodeEl) {
+          timecodeEl.textContent = formatSMPTE(totalFrames);
+        }
+
+        const track = playerTracks[currentMode];
+        const totalCycleMs = CUE_DURATION_MS * track.cues.length;
+        const overallProgress = ((currentCueIdx * CUE_DURATION_MS + cueElapsedMs) / totalCycleMs) * 100;
+        if (progressBarEl) {
+          progressBarEl.style.width = `${Math.min(100, overallProgress)}%`;
+        }
+
+        if (cueElapsedMs >= CUE_DURATION_MS) {
+          cueElapsedMs = 0;
+          currentCueIdx = (currentCueIdx + 1) % track.cues.length;
+          renderSubtitleCue(currentMode, currentCueIdx);
+        }
+      }, FRAME_MS);
+
+      /* -------------------------------------------------------------------
+         5. SERVICES ACCORDION & ENQUIRY AUTO-SELECT SYNC
+         ------------------------------------------------------------------- */
+      const accordionItems = document.querySelectorAll('.accordion-item');
+      accordionItems.forEach((item) => {
+        const trigger = item.querySelector('.accordion-trigger');
+        const iconSvg = item.querySelector('.accordion-icon svg');
+
+        if (!trigger) return;
+        trigger.addEventListener('click', () => {
+          const isOpen = item.getAttribute('data-open') === 'true';
+
+          // Close all others for clean editorial focus
+          accordionItems.forEach((other) => {
+            other.setAttribute('data-open', 'false');
+            const otherTrigger = other.querySelector('.accordion-trigger');
+            const otherIcon = other.querySelector('.accordion-icon svg');
+            if (otherTrigger) otherTrigger.setAttribute('aria-expanded', 'false');
+            if (otherIcon) otherIcon.classList.remove('rotate-45');
+          });
+
+          if (!isOpen) {
+            item.setAttribute('data-open', 'true');
+            trigger.setAttribute('aria-expanded', 'true');
+            if (iconSvg) iconSvg.classList.add('rotate-45');
+          }
+        });
+      });
+
+      // Sync "Enquire about this →" with Contact Form Dropdown
+      const serviceEnquireBtns = document.querySelectorAll('.service-enquire-btn');
+      const enquirySelect = document.getElementById('enquiry-type');
+      const contactSection = document.getElementById('contact');
+
+      serviceEnquireBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const serviceName = btn.getAttribute('data-enquire-service');
+          if (enquirySelect && serviceName) {
+            enquirySelect.value = serviceName;
+            // Ensure form is visible if confirmation was previously shown
+            const formEl = document.getElementById('enquiry-form');
+            const confirmEl = document.getElementById('enquiry-confirmation');
+            if (formEl && confirmEl) {
+              formEl.classList.remove('hidden');
+              confirmEl.classList.add('hidden');
+            }
+            // Scroll smoothly & highlight the select field
+            if (contactSection) {
+              contactSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+            setTimeout(() => {
+              enquirySelect.classList.add('field-highlight');
+              enquirySelect.focus({ preventScroll: true });
+              setTimeout(() => enquirySelect.classList.remove('field-highlight'), 1800);
+            }, 600);
+          }
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         6. INTERACTIVE "THE CRAFT IN ACTION" LAB
+         ------------------------------------------------------------------- */
+      const labData = {
+        dialogue: {
+          beforeCps: '26.4 CPS • RUSHED',
+          beforeTc: '00:14:22:03 → 00:14:24:01',
+          beforeText: "Wait I really don't think that we should be going back to the<br />house because honestly nobody is going to be waiting for us there anymore.",
+          beforeIssues: [
+            'Awkward line break splits the phrase “to the / house”.',
+            'Unedited filler words push reading speed past comfortable limits.',
+            'Cue crosses a visual shot cut, forcing the viewer’s eye to re-read.'
+          ],
+          afterCps: '15.2 CPS • IDEAL',
+          afterTc: '00:14:22:00 → 00:14:24:18',
+          afterText: "We shouldn't go back.<br />Nobody's waiting for us anymore.",
+          afterWins: [
+            'Clean bottom-heavy pyramid structure keeps eye movement minimal.',
+            'Tightened phrasing preserves emotional weight at an ideal reading pace.',
+            'Locked to the exact shot change with a clean two-frame safety buffer.'
+          ]
+        },
+        comedy: {
+          beforeCps: '22.8 CPS • LITERAL',
+          beforeTc: '00:28:09:11 → 00:28:11:19',
+          beforeText: 'He is always eating my head with his big<br />talks when his pockets are completely empty of air.',
+          beforeIssues: [
+            'Word-for-word literal translation destroys the comedic punchline.',
+            'Unnatural phrasing pulls the audience out of the character’s voice.',
+            'Reveals the joke before the actor’s beat lands on screen.'
+          ],
+          afterCps: '14.6 CPS • PUNCHY',
+          afterTc: '00:28:09:16 → 00:28:11:22',
+          afterText: 'He talks a big game,<br />for a guy with nothing in his wallet.',
+          afterWins: [
+            'Natural idiom preserves the character’s dry, sarcastic energy.',
+            'Timed to enter right on the actor’s delivery so the joke lands cleanly.',
+            'Balanced rhythm reads effortlessly in a single glance.'
+          ]
+        },
+        sdh: {
+          beforeCps: '19.5 CPS • INCOMPLETE',
+          beforeTc: '00:41:03:00 → 00:41:05:14',
+          beforeText: '(music playing)<br />Don’t open that door. Please.',
+          beforeIssues: [
+            'Generic “(music playing)” strips away the scene’s emotional tension.',
+            'Missing speaker identification for an off-screen urgent voice.',
+            'Important ambient cue (heavy footsteps) is omitted completely.'
+          ],
+          afterCps: '14.1 CPS • IMMERSIVE',
+          afterTc: '00:41:03:02 → 00:41:05:20',
+          afterText: '[tense strings rising, footsteps halt]<br />MEERA (OFF-SCREEN): Don’t open that door.',
+          afterWins: [
+            'Evocative sound description conveys suspense without clutter.',
+            'Clear speaker tag distinguishes off-screen dialogue immediately.',
+            'Formatted consistently for effortless accessibility compliance.'
+          ]
+        }
+      };
+
+      const labTabBtns = document.querySelectorAll('.lab-tab-btn');
+      const labBeforeCps = document.getElementById('lab-before-cps');
+      const labBeforeTc = document.getElementById('lab-before-tc');
+      const labBeforeText = document.getElementById('lab-before-text');
+      const labBeforeIssues = document.getElementById('lab-before-issues');
+      const labAfterCps = document.getElementById('lab-after-cps');
+      const labAfterTc = document.getElementById('lab-after-tc');
+      const labAfterText = document.getElementById('lab-after-text');
+      const labAfterWins = document.getElementById('lab-after-wins');
+
+      function renderLabTab(key) {
+        const data = labData[key];
+        if (!data) return;
+
+        labBeforeCps.textContent = data.beforeCps;
+        labBeforeTc.textContent = data.beforeTc;
+        labBeforeText.innerHTML = data.beforeText;
+        labBeforeIssues.innerHTML = data.beforeIssues
+          .map(
+            (item) =>
+              `<li class="flex items-start gap-2.5"><span class="text-red-600 font-mono text-xs mt-0.5">&#10005;</span><span>${item}</span></li>`
+          )
+          .join('');
+
+        labAfterCps.textContent = data.afterCps;
+        labAfterTc.textContent = data.afterTc;
+        labAfterText.innerHTML = data.afterText;
+        labAfterWins.innerHTML = data.afterWins
+          .map(
+            (item) =>
+              `<li class="flex items-start gap-2.5"><span class="text-amber font-mono text-xs mt-0.5">&#10003;</span><span>${item}</span></li>`
+          )
+          .join('');
+      }
+
+      labTabBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const tabKey = btn.getAttribute('data-lab-tab');
+          labTabBtns.forEach((b) => {
+            const active = b === btn;
+            b.setAttribute('aria-selected', String(active));
+            if (active) {
+              b.className = 'lab-tab-btn px-4 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all bg-ink text-filmstock font-medium';
+            } else {
+              b.className = 'lab-tab-btn px-4 py-2.5 rounded-full font-mono text-xs uppercase tracking-wider transition-all bg-filmstock-dark text-ink/70 hover:text-ink border border-border-light';
+            }
+          });
+          renderLabTab(tabKey);
+        });
+      });
+
+      /* -------------------------------------------------------------------
+         7. CONTACT FORM VALIDATION & INLINE CONFIRMATION
+         ------------------------------------------------------------------- */
+      const enquiryForm = document.getElementById('enquiry-form');
+      const enquiryConfirm = document.getElementById('enquiry-confirmation');
+      const resetFormBtn = document.getElementById('reset-form-btn');
+      const copyBriefBtn = document.getElementById('copy-brief-btn');
+      const copyBriefLabel = document.getElementById('copy-brief-label');
+
+      let lastSubmittedSummary = '';
+
+      if (enquiryForm) {
+        enquiryForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+
+          const nameInput = document.getElementById('full-name');
+          const emailInput = document.getElementById('email');
+          const phoneInput = document.getElementById('phone');
+          const serviceInput = document.getElementById('enquiry-type');
+          const messageInput = document.getElementById('project-message');
+
+          const errName = document.getElementById('error-full-name');
+          const errEmail = document.getElementById('error-email');
+          const errMsg = document.getElementById('error-message');
+
+          let valid = true;
+
+          // Validate Name
+          if (!nameInput.value.trim()) {
+            errName.classList.remove('hidden');
+            nameInput.classList.add('border-red-500');
+            valid = false;
+          } else {
+            errName.classList.add('hidden');
+            nameInput.classList.remove('border-red-500');
+          }
+
+          // Validate Email
+          const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+          if (!emailRegex.test(emailInput.value.trim())) {
+            errEmail.classList.remove('hidden');
+            emailInput.classList.add('border-red-500');
+            valid = false;
+          } else {
+            errEmail.classList.add('hidden');
+            emailInput.classList.remove('border-red-500');
+          }
+
+          // Validate Message
+          if (!messageInput.value.trim() || messageInput.value.trim().length < 6) {
+            errMsg.classList.remove('hidden');
+            messageInput.classList.add('border-red-500');
+            valid = false;
+          } else {
+            errMsg.classList.add('hidden');
+            messageInput.classList.remove('border-red-500');
+          }
+
+          if (!valid) return;
+
+          // Populate confirmation state
+          const nameVal = nameInput.value.trim();
+          const emailVal = emailInput.value.trim();
+          const phoneVal = phoneInput.value.trim();
+          const serviceVal = serviceInput.value;
+          const msgVal = messageInput.value.trim();
+
+          document.getElementById('confirm-name').textContent = nameVal;
+          document.getElementById('confirm-service').textContent = serviceVal;
+          document.getElementById('confirm-email').textContent = emailVal + (phoneVal ? ` (${phoneVal})` : '');
+          document.getElementById('confirm-service-line').textContent = serviceVal;
+          document.getElementById('confirm-message').textContent = msgVal;
+
+          lastSubmittedSummary =
+            `Project Enquiry — Fill in the Blanks Company\n` +
+            `Name: ${nameVal}\n` +
+            `Email: ${emailVal}\n` +
+            (phoneVal ? `Phone/WhatsApp: ${phoneVal}\n` : '') +
+            `Service: ${serviceVal}\n` +
+            `Details: ${msgVal}`;
+
+          enquiryForm.classList.add('hidden');
+          enquiryConfirm.classList.remove('hidden');
+        });
+      }
+
+      if (copyBriefBtn) {
+        copyBriefBtn.addEventListener('click', () => {
+          copyTextSafe(lastSubmittedSummary, copyBriefLabel, 'Copy Brief Summary');
+        });
+      }
+
+      if (resetFormBtn) {
+        resetFormBtn.addEventListener('click', () => {
+          enquiryForm.reset();
+          enquiryConfirm.classList.add('hidden');
+          enquiryForm.classList.remove('hidden');
+        });
+      }
+
+      /* -------------------------------------------------------------------
+         8. WHATSAPP QUICK BRIEF MODAL
+         ------------------------------------------------------------------- */
+      const whatsappTrigger = document.getElementById('whatsapp-modal-trigger');
+      const whatsappModal = document.getElementById('whatsapp-modal');
+      const closeWhatsappModal = document.getElementById('close-whatsapp-modal');
+      const quickBriefText = document.getElementById('quick-brief-text');
+      const copyQuickBriefBtn = document.getElementById('copy-quick-brief');
+      const copyQuickBriefLabel = document.getElementById('copy-quick-brief-label');
+      const openWhatsappLink = document.getElementById('open-whatsapp-link');
+
+      function updateWhatsappHref() {
+        if (!quickBriefText || !openWhatsappLink) return;
+        const encoded = encodeURIComponent(quickBriefText.value.trim());
+        openWhatsappLink.href = `https://wa.me/?text=${encoded}`;
+      }
+
+      function toggleModal(show) {
+        if (!whatsappModal) return;
+        if (show) {
+          updateWhatsappHref();
+          whatsappModal.classList.remove('hidden');
+          whatsappModal.classList.add('flex');
+          document.body.style.overflow = 'hidden';
+        } else {
+          whatsappModal.classList.add('hidden');
+          whatsappModal.classList.remove('flex');
+          document.body.style.overflow = '';
+        }
+      }
+
+      if (whatsappTrigger) {
+        whatsappTrigger.addEventListener('click', () => toggleModal(true));
+      }
+      if (closeWhatsappModal) {
+        closeWhatsappModal.addEventListener('click', () => toggleModal(false));
+      }
+      if (whatsappModal) {
+        whatsappModal.addEventListener('click', (e) => {
+          if (e.target === whatsappModal) toggleModal(false);
+        });
+      }
+      if (quickBriefText) {
+        quickBriefText.addEventListener('input', updateWhatsappHref);
+      }
+      if (copyQuickBriefBtn) {
+        copyQuickBriefBtn.addEventListener('click', () => {
+          copyTextSafe(quickBriefText.value, copyQuickBriefLabel, 'Copy Message');
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && whatsappModal && !whatsappModal.classList.contains('hidden')) {
+          toggleModal(false);
+        }
+      });
+
+      /* -------------------------------------------------------------------
+         9. SCROLL REVEAL (IntersectionObserver) & DYNAMIC YEAR
+         ------------------------------------------------------------------- */
+      const yearEl = document.getElementById('current-year');
+      if (yearEl) {
+        yearEl.textContent = new Date().getFullYear();
+      }
+
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => observer.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
